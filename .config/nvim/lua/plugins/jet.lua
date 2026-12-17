@@ -11,6 +11,7 @@ return {
 			vim.env.MPLBACKEND = "TkAgg"
 			-- kernels inherit nvim's env; lets R talk back to nvim (see r/ark-session.R)
 			vim.env.JET_NVIM = vim.v.servername
+			vim.env.JET_NVIM_BIN = vim.v.progpath
 		end,
 		config = function()
 			require("jet").setup({})
