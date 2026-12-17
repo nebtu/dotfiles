@@ -4,6 +4,9 @@
 set -euo pipefail   # stop at the first error, so failures reach systemd
 
 source ~/.config/restic/environment.sh
+source ~/.config/restic/wait-for-repo.sh
+
+wait_for_repo
 
 # Clear locks left behind by interrupted runs (safe: only removes stale ones)
 restic unlock
