@@ -813,6 +813,8 @@ require("lazy").setup({
 })
 
 vim.treesitter.language.register("stan", "stan")
+-- rmarkdown has no parser of its own; without this, jet can't see the R chunks
+vim.treesitter.language.register("markdown", "rmd")
 
 -- Disable treesitter highlighting for latex (conflicts with vimtex/etc.)
 vim.api.nvim_create_autocmd("FileType", {
