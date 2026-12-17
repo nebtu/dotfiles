@@ -18,6 +18,7 @@ return {
 			local ark_bin = vim.fn.exepath("ark-kernel")
 			if ark_bin ~= "" then
 				require("jet.ark").setup({ ark_binary_path = ark_bin })
+				require("jet").filetype.r.get_expr = require("config.r_expr").get_expr
 				-- ark sets its own viewer/graphics device during startup, so override them
 				-- once the kernel is connected (ark's startup_file runs too early)
 				local session_file = vim.fn.stdpath("config") .. "/r/ark-session.R"
