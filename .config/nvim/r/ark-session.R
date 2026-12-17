@@ -16,13 +16,14 @@ if (requireNamespace("httpgd", quietly = TRUE)) {
 # waits for the reply, but jet has no way to answer ark's `rpc_request`s, so it
 # hangs forever. devtools::load_all(), document(), test(), check() etc. all call
 # it first. Save nvim's modified buffers directly instead, as RStudio would.
-local({
+if (exists(".rs.api.documentSaveAll", where = "tools:rstudio")) local({
   env <- as.environment("tools:rstudio")
   save_all <- function() {
     server <- Sys.getenv("JET_NVIM")
-    if (nzchar(server) && nzchar(Sys.which("nvim"))) {
+    nvim <- Sys.getenv("JET_NVIM_BIN", Sys.which("nvim"))
+    if (nzchar(server) && nzchar(nvim)) {
       system2(
-        "nvim",
+        nvim,
         c("--server", shQuote(server), "--remote-expr", shQuote("execute('silent! wall')")),
         stdout = FALSE, stderr = FALSE, timeout = 5
       )
