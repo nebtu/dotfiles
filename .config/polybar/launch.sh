@@ -13,10 +13,10 @@ for _ in $(seq 1 6); do
 done
 pgrep -u "$UID" -x polybar >/dev/null && killall -q -9 polybar
 
-# Launch one bar per connected monitor.
+# Launch one bar per active (connected and enabled) monitor.
 # The pomodoro timer (polypomo) binds a single socket, so it may live on only
 # one bar: prefer HDMI-1 when it's connected, otherwise the sole/first monitor.
-mapfile -t connected < <(xrandr --query | awk '/ connected/ {print $1}')
+mapfile -t connected < <(xrandr --query | awk '/ connected/ && / [0-9]+x[0-9]+\+/ {print $1}')
 
 pomo_monitor="${connected[0]}"
 for m in "${connected[@]}"; do

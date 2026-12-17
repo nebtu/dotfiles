@@ -8,15 +8,11 @@
 alias ls='ls --color=auto'
 alias tlmgr='/usr/share/texmf-dist/scripts/texlive/tlmgr.pl --usermode'
 PS1='[\u@\h \W]\$ '
-export PATH=~/.emacs.d/bin:$PATH
 PATH="$HOME/.local/bin:$PATH"
 export EDITOR=nvim
 export TERMINAL=alacritty
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
-alias beet='~/builds/beets-src/beets/beet'
-alias sus='systemctl suspend'
-alias bgimg=~/.fehbg
-alias mntnas='sudo mount -t nfs -o vers=4 klumpat-nas:/volume1/B_Special ~/nas'
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias r=radian
 
