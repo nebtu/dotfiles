@@ -9,6 +9,8 @@ return {
 		init = function()
 			-- no image support in alacritty: show matplotlib plots in native windows
 			vim.env.MPLBACKEND = "TkAgg"
+			-- kernels inherit nvim's env; lets R talk back to nvim (see r/ark-session.R)
+			vim.env.JET_NVIM = vim.v.servername
 		end,
 		config = function()
 			require("jet").setup({})
