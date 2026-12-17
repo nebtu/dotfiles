@@ -1,4 +1,4 @@
-""""Simple scripts that opens vim, allows you to write text there, and then inserts it wherever your cursor was before"""
+"""Simple scripts that opens nvim, allows you to write text there, and then inserts it wherever your cursor was before"""
 
 import os
 import subprocess
@@ -8,7 +8,7 @@ def open_vim(filename):
     subprocess.run([
         "alacritty",
         "--class", "'Alacritty floating'",
-        "-e", "vim", f"{filename}"])
+        "-e", "nvim", f"{filename}"])
 
 def open_file(mode=None):
     f = tempfile.NamedTemporaryFile(delete=False, suffix='.temp.tex')
